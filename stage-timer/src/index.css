@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-timer-green: #22c55e;
+  --color-timer-yellow: #eab308;
+  --color-timer-red: #ef4444;
+  --color-dark-bg: #0a0a0a;
+  --color-dark-surface: #1a1a1a;
+  --color-dark-border: #2a2a2a;
+  --color-dark-text: #fafafa;
+  --color-dark-muted: #888888;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes flash-bg {
+  0%, 100% { background-color: #ef4444; }
+  50% { background-color: #7f1d1d; }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 1s ease-in-out infinite;
+}
+
+.animate-flash-bg {
+  animation: flash-bg 1s ease-in-out infinite;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0a;
+  color: #fafafa;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
