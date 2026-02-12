@@ -58,12 +58,18 @@ export function useTimer(initialDuration = 300) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
+
+    const actualRemaining = startTimeRef.current
+      ? remainingAtStartRef.current - (Date.now() - startTimeRef.current) / 1000
+      : remaining;
+
     startTimeRef.current = null;
     setIsRunning(false);
+    setRemaining(actualRemaining);
 
     const state = {
       duration,
-      remaining,
+      remaining: actualRemaining,
       isRunning: false,
       lastUpdate: Date.now(),
     };
@@ -125,7 +131,11 @@ export function useTimer(initialDuration = 300) {
       rafRef.current = null;
     }
 
-    const newRemaining = remaining + seconds;
+    const actualRemaining = startTimeRef.current
+      ? remainingAtStartRef.current - (Date.now() - startTimeRef.current) / 1000
+      : remaining;
+
+    const newRemaining = actualRemaining + seconds;
     const newDuration = duration + seconds;
     setRemaining(newRemaining);
     setDuration(newDuration > 0 ? newDuration : duration);

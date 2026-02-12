@@ -44,7 +44,6 @@ export function SettingsPanel({ settings, updateSettings, resetSettings, onClose
               <input
                 type="number"
                 min={0}
-                max={59}
                 value={warningMin}
                 onChange={(e) => handleWarningChange(Number(e.target.value), warningSec)}
                 className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-3 py-2 w-20 text-white text-center"
