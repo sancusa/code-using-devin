@@ -20,10 +20,11 @@ export function broadcastMessage(type, data) {
 
 export function onBroadcastMessage(callback) {
   const ch = getBroadcastChannel();
-  ch.onmessage = (event) => {
+  const handler = (event) => {
     callback(event.data);
   };
+  ch.addEventListener('message', handler);
   return () => {
-    ch.onmessage = null;
+    ch.removeEventListener('message', handler);
   };
 }
